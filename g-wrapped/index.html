@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="icon" type="image/svg+xml" href="../assets/app_icon.svg" />
+  <link rel="icon" type="image/png" href="../assets/app_icon.png" />
+  <link rel="apple-touch-icon" href="../assets/app_icon.png" />
+
+  <title>G-Wrapped for Garmin® CSVs | CROSSLOOP</title>
+  <meta name="title" content="G-Wrapped for Garmin® CSVs | CROSSLOOP" />
+  <meta name="description"
+    content="Unofficial, 100% browser-local year-in-review for Garmin Connect® CSV exports — shareable 9:16 Instagram Story cards, year-over-year comparisons, Usain Bolt speed checks, dot-matrix charts, and funny letdowns." />
+  <meta name="theme-color" content="#111111" />
+  <link rel="canonical" href="https://crossloop.app/g-wrapped/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://crossloop.app/g-wrapped/" />
+  <meta property="og:title" content="G-Wrapped for Garmin® CSVs | CROSSLOOP" />
+  <meta property="og:description"
+    content="Unofficial, 100% browser-local year-in-review for Garmin Connect® CSV exports. Get crisp 9:16 Story cards with YoY comparisons, speed benchmarks vs Usain Bolt, and honest letdowns." />
+  <meta property="og:image" content="https://crossloop.app/assets/og-card.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://crossloop.app/g-wrapped/" />
+  <meta name="twitter:title" content="G-Wrapped for Garmin® CSVs | CROSSLOOP" />
+  <meta name="twitter:description"
+    content="Unofficial year-in-review turning Garmin Connect® CSV exports into 1080×1920 Story cards — zero uploads, 100% local in your browser." />
+  <meta name="twitter:image" content="https://crossloop.app/assets/og-card.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="css/wrapped.css" />
+</head>
+
+<body>
+  <div class="gw-shell">
+    <!-- Top Bar -->
+    <header class="gw-nav">
+      <div class="gw-nav-inner">
+        <div class="gw-brand-group">
+          <a href="../" class="gw-brand-link" aria-label="Back to Crossloop home">
+            <img src="../assets/app_icon.svg" alt="Crossloop" width="30" height="30"
+              class="gw-brand-icon icon-squircle" />
+            <span class="gw-wordmark">CROSSLOOP</span>
+          </a>
+          <span class="gw-badge">G-WRAPPED</span>
+        </div>
+
+        <nav class="gw-nav-controls" aria-label="Workspace controls">
+          <div class="neu-seg" role="group" aria-label="Measurement units">
+            <button type="button" class="neu-seg-btn is-active" data-unit-btn="metric" aria-pressed="true">km</button>
+            <button type="button" class="neu-seg-btn" data-unit-btn="imperial" aria-pressed="false">mi</button>
+          </div>
+
+          <button type="button" id="theme-toggle-btn" class="neu-btn neu-btn-sm" aria-label="Switch to light theme">
+            <span id="theme-toggle-label">Light</span>
+          </button>
+
+          <button type="button" id="reset-upload-btn" class="neu-btn neu-btn-sm" hidden>
+            Upload Another CSV
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="gw-main">
+      <!-- Upload View -->
+      <section id="upload-view" class="upload-hero" aria-labelledby="upload-heading">
+        <div class="privacy-pill">
+          <span class="privacy-dot" aria-hidden="true"></span>
+          <span>100% Private · Processed locally in your browser</span>
+        </div>
+
+        <h1 id="upload-heading" class="upload-title">
+          Your Garmin year,<br /><em>built for Stories.</em>
+        </h1>
+
+        <div class="upload-guidance-card">
+          <p class="upload-guidance-text">
+            In <a href="https://connect.garmin.com/modern/activities" target="_blank" rel="noopener noreferrer">Garmin Connect, Activities</a>, scroll down to the oldest activity you want, then Export CSV. Two or more years in one file adds year-over-year comparisons.
+          </p>
+
+          <div class="micro-steps" aria-label="How to export your Garmin CSV">
+            <div class="micro-step">
+              <span class="micro-step-num">STEP 01</span>
+              <span class="micro-step-title">Open Activities</span>
+              <span class="micro-step-copy">Sign in to Garmin Connect on desktop and open your full activity feed.</span>
+            </div>
+            <div class="micro-step">
+              <span class="micro-step-num">STEP 02</span>
+              <span class="micro-step-title">Scroll &amp; Export</span>
+              <span class="micro-step-copy">Scroll to load past years, then hit Export CSV in the top-right corner.</span>
+            </div>
+            <div class="micro-step">
+              <span class="micro-step-num">STEP 03</span>
+              <span class="micro-step-title">Drop &amp; Share</span>
+              <span class="micro-step-copy">Download crisp 1080×1920 Story PNGs or the full .zip deck instantly.</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="dropzone" class="dropzone" role="region" aria-label="CSV upload drop zone">
+          <div class="dropzone-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+          </div>
+          <h2 class="dropzone-heading">Drop your Activities.csv here</h2>
+          <p class="dropzone-sub">Zero server uploads. Your workout history never leaves this device.</p>
+
+          <div class="dropzone-actions">
+            <label for="csv-file-input" class="neu-btn neu-btn-primary">
+              Choose CSV File
+            </label>
+            <input id="csv-file-input" type="file" accept=".csv,text/csv" class="sr-only" />
+
+            <button type="button" id="demo-btn" class="neu-btn">
+              Try Interactive Demo
+            </button>
+          </div>
+
+          <div class="file-unit-row" role="group" aria-label="Units inside your Garmin CSV file">
+            <span class="file-unit-label">Units in CSV file:</span>
+            <div class="neu-seg neu-seg-sm">
+              <button type="button" class="neu-seg-btn is-active" data-file-unit-btn="metric" aria-pressed="true">Metric (km/m)</button>
+              <button type="button" class="neu-seg-btn" data-file-unit-btn="imperial" aria-pressed="false">Imperial (mi/yd)</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="upload-error" class="upload-error" role="alert" hidden></div>
+
+        <p class="upload-legal-note">
+          Independent tool by CrossLoop — not affiliated with, endorsed by, or sponsored by Garmin Ltd. Garmin&reg; and Garmin Connect&trade; are trademarks of Garmin Ltd.
+        </p>
+
+        <div class="feature-strip">
+          <div class="feature-mini">
+            <div class="feature-mini-kicker">Speed Check</div>
+            <div class="feature-mini-title">vs Usain Bolt &amp; WRs</div>
+            <div class="feature-mini-copy">Filters out GPS spikes automatically and compares credible peaks against 44.72 km/h.</div>
+          </div>
+          <div class="feature-mini">
+            <div class="feature-mini-kicker">Visual Math</div>
+            <div class="feature-mini-title">One Dot = One Metric</div>
+            <div class="feature-mini-copy">Hover or tap workout dots to inspect sessions, pool lengths, and pizza-slice calories.</div>
+          </div>
+          <div class="feature-mini">
+            <div class="feature-mini-kicker">Honest Recap</div>
+            <div class="feature-mini-title">Letdowns &amp; Brutal Mode</div>
+            <div class="feature-mini-copy">Catches dust-collecting bikes, pool-wall rests, 0.0 TE sessions, and ghosted sports.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Wrapped Experience View -->
+      <section id="wrapped-view" aria-label="Garmin Wrapped story experience" hidden>
+        <div class="wrapped-toolbar">
+          <div id="year-pills" class="year-pills" role="tablist" aria-label="Select year"></div>
+
+          <div class="neu-seg" role="tablist" aria-label="View mode">
+            <button type="button" class="neu-seg-btn is-active" data-view-tab="player" role="tab" aria-selected="true">
+              Story Player
+            </button>
+            <button type="button" class="neu-seg-btn" data-view-tab="grid" role="tab" aria-selected="false">
+              All Cards Grid
+            </button>
+          </div>
+
+          <div id="dataset-meta" class="dataset-meta"></div>
+        </div>
+
+        <!-- Story Player Panel -->
+        <div id="player-panel" class="player-layout">
+          <div class="stage-column">
+            <div id="story-stage-frame" class="story-stage-frame">
+              <div id="story-sr-status" class="sr-only" role="status" aria-live="polite"></div>
+              <div id="story-progress" class="story-progress" aria-hidden="true"></div>
+
+              <div id="story-card-mount" class="story-card-mount"></div>
+
+              <button type="button" id="tap-prev-btn" class="story-tap-zone story-tap-prev"
+                aria-label="Previous story card"></button>
+              <button type="button" id="tap-next-btn" class="story-tap-zone story-tap-next"
+                aria-label="Next story card"></button>
+
+              <div id="dot-tooltip" class="dot-tooltip" role="status" hidden></div>
+
+              <div id="ig-safe-overlay" class="ig-safe-overlay" aria-hidden="true" hidden>
+                <div class="ig-safe-band ig-safe-top">IG UI · Top 13%</div>
+                <div class="ig-safe-sides"></div>
+                <div class="ig-safe-band ig-safe-bottom">IG UI · Bottom 15%</div>
+              </div>
+            </div>
+
+            <div class="stage-controls" role="group" aria-label="Story playback controls">
+              <button type="button" id="prev-card-btn" class="neu-btn neu-btn-icon" aria-label="Previous card">
+                &#8592;
+              </button>
+              <button type="button" id="play-pause-btn" class="neu-btn neu-btn-sm" aria-pressed="false">
+                Play
+              </button>
+              <span id="stage-counter" class="stage-counter">1 / 1</span>
+              <button type="button" id="next-card-btn" class="neu-btn neu-btn-icon" aria-label="Next card">
+                &#8594;
+              </button>
+            </div>
+
+            <p class="stage-hint">Tap sides, swipe, or use &larr; / &rarr; keys · Space to play/pause</p>
+          </div>
+
+          <!-- Share & Export Control Panel -->
+          <aside class="controls-panel" aria-label="Share and export controls">
+            <div class="panel-heading-group">
+              <span class="panel-kicker">Export Studio</span>
+              <h2 id="panel-card-title" class="panel-title">Cover</h2>
+              <p class="panel-sub">Rendered locally as crisp 1080×1920 PNG vectors inside Instagram Story safe zones.</p>
+            </div>
+
+            <div class="export-actions">
+              <button type="button" id="share-ig-btn" class="neu-btn neu-btn-primary">
+                Share to Instagram Story
+              </button>
+              <button type="button" id="download-png-btn" class="neu-btn">
+                Download Story PNG (1080×1920)
+              </button>
+              <button type="button" id="copy-img-btn" class="neu-btn">
+                Copy Image
+              </button>
+              <button type="button" id="download-zip-btn" class="neu-btn neu-btn-brand">
+                Download All Stories (.zip)
+              </button>
+
+              <div id="zip-progress-wrap" class="zip-progress-wrap" hidden>
+                <div class="zip-progress-track">
+                  <div id="zip-progress-fill" class="zip-progress-fill"></div>
+                </div>
+                <div id="zip-progress-label" class="zip-progress-label">Preparing deck…</div>
+              </div>
+            </div>
+
+            <hr class="panel-divider" />
+
+            <div class="toggle-stack">
+              <button type="button" id="safe-zone-toggle" class="toggle-row" aria-pressed="false">
+                <span class="toggle-meta">
+                  <span class="toggle-name">IG Safe-Zone Guide</span>
+                  <span class="toggle-desc">Preview top 13% &amp; bottom 15% IG masks</span>
+                </span>
+                <span id="safe-zone-pill" class="toggle-pill">OFF</span>
+              </button>
+
+              <button type="button" id="brutal-toggle" class="toggle-row" aria-pressed="false">
+                <span class="toggle-meta">
+                  <span class="toggle-name">Brutal Honesty Mode</span>
+                  <span class="toggle-desc">Switch letdowns to full roast copy</span>
+                </span>
+                <span id="brutal-pill" class="toggle-pill">OFF</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+
+        <!-- All Cards Grid Panel -->
+        <div id="grid-panel" hidden>
+          <div id="grid-filters" class="grid-filters" role="group" aria-label="Filter story cards"></div>
+          <div id="cards-grid" class="cards-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="gw-footer">
+      <div class="gw-footer-inner">
+        <span>© 2027 CROSSLOOP · G-WRAPPED runs 100% client-side</span>
+        <div class="gw-footer-links">
+          <a href="../">CrossLoop Home</a>
+          <a href="../privacy">Privacy</a>
+          <a href="../terms">Terms</a>
+          <a href="../delete-account">Delete Account</a>
+        </div>
+      </div>
+      <div class="gw-footer-disclaimer">
+        <strong>Disclaimer:</strong> CrossLoop G-Wrapped is an independent, unofficial tool created by CrossLoop and is not affiliated with, associated with, authorized by, endorsed by, or in any way officially connected with Garmin Ltd. or any of its subsidiaries or affiliates. Garmin&reg; and Garmin Connect&trade; are trademarks or registered trademarks of Garmin Ltd. or its subsidiaries, which own all rights to their respective marks. Instagram&trade; is a trademark of Meta Platforms, Inc. All other trademarks, product names, and brand names are the property of their respective owners. Activity CSV files are processed strictly locally in your browser and are never uploaded to CrossLoop servers.
+      </div>
+    </footer>
+  </div>
+
+  <div id="gw-toast" class="gw-toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+
+</html>

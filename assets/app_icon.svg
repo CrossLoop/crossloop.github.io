@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <mask id="fig8-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <rect width="1024" height="1024" fill="#000000" />
+      <path d="M 512.000,512.000 L 328.960,512.000 A 183.040,183.040 0 1 0 512.000,695.040 L 512.000,328.960 A 183.040,183.040 0 1 1 695.040,512.000 Z" fill="none" stroke="#FFFFFF" stroke-width="128.128" stroke-linejoin="round" />
+    </mask>
+    <linearGradient id="gBL" gradientUnits="userSpaceOnUse" x1="328.960" y1="512.000" x2="512.000" y2="695.040">
+      <stop offset="22%" stop-color="#7E8E88" />
+      <stop offset="78%" stop-color="#D6EBE4" />
+    </linearGradient>
+    <linearGradient id="gTR" gradientUnits="userSpaceOnUse" x1="512.000" y1="328.960" x2="695.040" y2="512.000">
+      <stop offset="22%" stop-color="#D6EBE4" />
+      <stop offset="78%" stop-color="#7E8E88" />
+    </linearGradient>
+    <linearGradient id="shL" x1="100%" y1="0%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#0B0E0D" stop-opacity="0.76" />
+      <stop offset="45%" stop-color="#0B0E0D" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#0B0E0D" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="shR" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0B0E0D" stop-opacity="0.76" />
+      <stop offset="45%" stop-color="#0B0E0D" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#0B0E0D" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="#242927" />
+  <g mask="url(#fig8-mask)">
+    <!-- Exact diagonal y=x split separates BL and TR loops cleanly -->
+    <polygon points="0,0 1024,1024 0,1024" fill="url(#gBL)" />
+    <polygon points="0,0 1024,0 1024,1024" fill="url(#gTR)" />
+    <!-- Solid faded horizontal back corridor -->
+    <rect x="328.960" y="417.216" width="366.080" height="189.568" fill="#7E8E88" />
+    <!-- Sculpted flush cast shadows clipped strictly to back-ribbon -->
+    <rect x="363.738" y="417.216" width="84.198" height="189.568" fill="url(#shL)" />
+    <rect x="576.064" y="417.216" width="84.198" height="189.568" fill="url(#shR)" />
+    <!-- Bright front vertical corridor covering the crossing -->
+    <rect x="417.216" y="328.960" width="189.568" height="118.976" fill="#D6EBE4" />
+    <rect x="417.216" y="576.064" width="189.568" height="118.976" fill="#D6EBE4" />
+    <rect x="447.936" y="445.936" width="128.128" height="132.128" fill="#D6EBE4" />
+  </g>
+</svg>
